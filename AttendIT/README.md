@@ -1,6 +1,8 @@
-# AttendIT v0.38
+# AttendIT v0.39
 
 Django project with student, organizer, and administrator dashboards.
+
+Version 0.39 is prepared for PythonAnywhere. Follow [PYTHONANYWHERE.md](PYTHONANYWHERE.md) for the setup helper, production settings, WSGI configuration and static/media mappings. The deployed database, uploads and signing key live in a persistent folder outside versioned releases. Existing accounts and the mirrored front-camera scanner are retained.
 
 Version 0.38 gives the front camera a mirrored selfie preview so movement feels natural. The back camera retains its normal orientation. Front/back switching and the scan area that fits the selected camera on phones are retained. Identity confirmation is still required before recording attendance. The existing database and accounts are included unchanged.
 

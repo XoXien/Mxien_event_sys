@@ -8,9 +8,9 @@ from dotenv import load_dotenv
 
 from accounts.password_policy import PASSWORD_MIN_LENGTH
 
-# Locate the project folder and load its local .env configuration.
+# A deployment may keep private configuration outside versioned project folders.
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env", interpolate=False)
+load_dotenv(os.environ.get("DJANGO_ENV_FILE") or BASE_DIR / ".env", interpolate=False)
 
 # Read the debug flag and signing key from the environment. A deployment requires its own key.
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
@@ -109,9 +109,9 @@ USE_TZ = True
 
 # Static files are packaged styles and scripts. Media files are images users upload.
 STATIC_URL = "/static/"
-STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_ROOT = Path(os.environ.get("DJANGO_STATIC_ROOT") or BASE_DIR / "staticfiles").expanduser()
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_ROOT = Path(os.environ.get("DJANGO_MEDIA_ROOT") or BASE_DIR / "media").expanduser()
 STATICFILES_DIRS = [BASE_DIR / "static"]
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
