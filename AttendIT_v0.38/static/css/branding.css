@@ -1,0 +1,78 @@
+/* White and blue artwork is transparent so the application's surface shows through. */
+.attendit-brand {
+  --brand-width: 160px;
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--brand-width);
+  height: 50px;
+  max-width: 100%;
+  overflow: hidden;
+  vertical-align: middle;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  line-height: 1;
+  letter-spacing: normal;
+}
+.attendit-brand__full {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: calc(var(--brand-width) + 10px);
+  height: auto;
+  max-width: none;
+  transform: translate(-50%, -50%);
+}
+.attendit-brand__icon { display: none; }
+.dashboard-shell .sidebar-brand { display: flex; align-items: center; }
+.sidebar-brand .attendit-brand { --brand-width: 144px; height: 44px; }
+.panel-brand { margin: .9rem 0 1rem; }
+.dashboard-shell .dashboard-mobile-brand { display: none; }
+
+@media (min-width: 1025px) {
+  .dashboard-shell.sidebar-collapsed .sidebar-brand {
+    display: flex;
+    flex: none;
+    width: 42px;
+  }
+  .dashboard-shell.sidebar-collapsed .sidebar-brand .attendit-brand {
+    width: 42px;
+    height: 42px;
+  }
+  .dashboard-shell.sidebar-collapsed .sidebar-brand .attendit-brand__full { display: none; }
+  .dashboard-shell.sidebar-collapsed .sidebar-brand .attendit-brand__icon {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    display: block;
+    width: 36px;
+    height: 42px;
+    overflow: hidden;
+    transform: translateX(-50%);
+  }
+  /* The crop ends in the transparent gap before the A, so no wordmark can appear. */
+  .dashboard-shell.sidebar-collapsed .sidebar-brand .attendit-brand__icon img {
+    position: absolute;
+    top: 50%;
+    left: -6px;
+    display: block;
+    width: 150px;
+    height: auto;
+    max-width: none;
+    transform: translateY(-50%);
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard-shell .dashboard-mobile-brand { display: inline-flex; flex: none; }
+  .dashboard-mobile-brand .attendit-brand { --brand-width: 120px; height: 36px; }
+}
+
+@media (max-width: 650px) {
+  .dashboard-shell .dashboard-workspace-label { display: none; }
+  .dashboard-shell .dashboard-mobile-brand { margin-inline-end: auto; }
+  .dashboard-shell .dashboard-mobile-brand .attendit-brand { --brand-width: 108px; height: 34px; }
+}

@@ -1,0 +1,104 @@
+/* Soft surfaces and short interactions inspired by the supplied Coffee de Luna UI.
+   Keep all existing grids, dimensions, navigation positions, and background colors. */
+:root {
+  --interface-ease: cubic-bezier(.2, .7, .2, 1);
+  --interface-fast: 180ms;
+  --interface-border: color-mix(in srgb, var(--palette-line) 85%, var(--palette-panel));
+  --interface-shadow: 0 6px 22px #030c181f, 0 1px 3px #030c1812;
+  --interface-hover-shadow: 0 10px 28px #030c182e, 0 2px 6px #030c181c;
+}
+
+body { -webkit-font-smoothing: antialiased; }
+.dashboard-shell .management-content :is(.management-panel, .management-metric, .dashboard-event, .card, .auth-card, .profile-settings-form, .profile-account-panel, .organizer-profile-card),
+:is(.registration-card, .management-login-card) {
+  border-color: var(--interface-border);
+  border-radius: 18px;
+  box-shadow: var(--interface-shadow);
+}
+.auth-card {
+  border-color: var(--interface-border);
+  border-radius: 18px;
+  box-shadow: var(--interface-shadow);
+}
+.dashboard-account-menu,
+.feedback-dialog,
+.scan-identity-dialog {
+  border-color: var(--interface-border);
+  box-shadow: 0 14px 40px #030c1840, 0 2px 8px #030c1826;
+}
+:is(a, button, label).action-button { border-radius: var(--action-radius, 9px); }
+
+/* Focus rings never change a field's dimensions or conceal its error state. */
+:is(input, select, textarea) {
+  --interface-focus: var(--palette-cyan);
+}
+:is(input, select, textarea)[aria-invalid="true"] { --interface-focus: var(--palette-rose); }
+:is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus-visible {
+  outline: 2px solid var(--interface-focus, var(--palette-cyan));
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--interface-focus, var(--palette-cyan)) 14%, transparent);
+}
+:is(a, button, label).action-button:focus-visible {
+  outline: 2px solid var(--palette-cyan);
+  outline-offset: 3px;
+}
+
+/* Native scrolling and CSS transitions keep touch, keyboard, and form behavior intact. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button, label).action-button {
+    transition:
+      background-color var(--interface-fast) var(--interface-ease),
+      border-color var(--interface-fast) var(--interface-ease),
+      color var(--interface-fast) var(--interface-ease),
+      box-shadow var(--interface-fast) var(--interface-ease),
+      transform var(--interface-fast) var(--interface-ease);
+  }
+  :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+    transition: border-color var(--interface-fast) var(--interface-ease), box-shadow var(--interface-fast) var(--interface-ease), outline-color var(--interface-fast) var(--interface-ease);
+  }
+  .dashboard-shell .management-content a.management-metric,
+  .dashboard-shell .management-content .dashboard-event {
+    transition: transform 200ms var(--interface-ease), border-color 200ms var(--interface-ease), box-shadow 200ms var(--interface-ease), background-color 200ms var(--interface-ease);
+  }
+  .dashboard-shell.sidebar-ready .management-sidebar {
+    transition: transform 220ms var(--interface-ease), visibility 220ms;
+  }
+  .dashboard-shell .management-content { scroll-behavior: smooth; }
+  :is(a, button, label).action-button:not(.action-button--nav):not(.sidebar-toggle):not(.sidebar-mobile-toggle):not(:disabled):not([aria-disabled="true"]):active {
+    transform: translateY(0) scale(.985);
+  }
+}
+
+@media (min-width: 1025px) and (prefers-reduced-motion: no-preference) {
+  .dashboard-shell > .management-layout { transition: grid-template-columns 220ms var(--interface-ease); }
+}
+
+/* Hover elevation belongs to interactive cards, never to the QR or scanner panels. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(a, button, label).action-button:not(.action-button--nav):not(.sidebar-toggle):not(.sidebar-mobile-toggle):not(:disabled):not([aria-disabled="true"]):hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px #030c1826;
+  }
+  .dashboard-shell .management-content a.management-metric:hover,
+  .dashboard-shell .management-content .dashboard-event:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--palette-cyan) 38%, var(--palette-line));
+    box-shadow: var(--interface-hover-shadow);
+  }
+  :is(a, button, label).action-button:not(.action-button--nav):not(.sidebar-toggle):not(.sidebar-mobile-toggle):not(:disabled):not([aria-disabled="true"]):active {
+    transform: translateY(0) scale(.985);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-shell > .management-layout,
+  .dashboard-shell.sidebar-ready .management-sidebar,
+  .dashboard-shell .management-content a.management-metric,
+  .dashboard-shell .management-content .dashboard-event,
+  :is(a, button, label).action-button,
+  :is(input, select, textarea),
+  .orbit-field { transition: none; }
+  .dashboard-shell .management-content { scroll-behavior: auto; }
+  .login-panel[open],
+  .feedback-stack .feedback-notice { animation: none; }
+}
